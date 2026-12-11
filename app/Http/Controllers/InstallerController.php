@@ -26,7 +26,7 @@ class InstallerController {
   $env=file_get_contents($path);
   $baseUrl=rtrim($request->getSchemeAndHttpHost().$request->getBaseUrl(),'/');
   $values=['APP_NAME'=>'Bedahe','APP_ENV'=>'local','APP_DEBUG'=>'false','APP_URL'=>$baseUrl,'APP_KEY'=>'base64:'.base64_encode(random_bytes(32)),'APP_LOCALE'=>$d['locale'],'APP_FALLBACK_LOCALE'=>$d['locale']==='fa'?'en':'fa','BEDAHE_INSTALLED'=>'false','DB_CONNECTION'=>'mysql','DB_HOST'=>$d['db_host'],'DB_PORT'=>(string)$d['db_port'],'DB_DATABASE'=>$d['db_name'],'DB_USERNAME'=>$d['db_username'],'DB_PASSWORD'=>$d['db_password']??''];
-  foreach($values as $k=>$v){$line=$k.'="'.addcslashes($v,"\\\"").'"'; if(preg_match('/^'.preg_quote($k,'/').'=.*/m',$env)) $env=preg_replace('/^'.preg_quote($k,'/').'=.*/m',$line,$env); else $env.=PHP_EOL.$line;}
+  foreach($values as $k=>$v){$line=$k.'="' . addcslashes($v, chr(92).'"') . '"'; if(preg_match('/^' . preg_quote($k, '/') . '=.*/m', $env)) $env=preg_replace('/^' . preg_quote($k, '/') . '=.*/m', $line, $env); else $env.=PHP_EOL.$line;}
   if(file_put_contents($path,$env,LOCK_EX)===false) return back()->withErrors(['install'=>__('Could not save environment configuration.')]);
   try {
    config(['app.key'=>$values['APP_KEY'],'app.locale'=>$d['locale'],'database.default'=>'mysql','database.connections.mysql.host'=>$d['db_host'],'database.connections.mysql.port'=>$d['db_port'],'database.connections.mysql.database'=>$d['db_name'],'database.connections.mysql.username'=>$d['db_username'],'database.connections.mysql.password'=>$d['db_password']??'']);
