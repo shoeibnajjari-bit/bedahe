@@ -43,7 +43,7 @@ Open `index.html` in a browser, or serve the repository root with any static HTT
 
 ## Demo content warnings
 
-All product/course prices, product photos, metrics, resume numbers, contact details, social URLs, video cards and form messages are placeholders. The homepage hero no longer shows the Education CTA; Education remains accessible from navigation. Replace them with approved real content before launch.
+All product/course prices, product photos, metrics, resume numbers, contact details, social URLs, video cards and form messages are placeholders. The homepage hero no longer shows the Education CTA; Education remains accessible from navigation. The product catalog includes six add-to-hat actions, and the Magic Hat cart is stored locally in the browser. Replace them with approved real content before launch.
 
 ## Future deployment
 
