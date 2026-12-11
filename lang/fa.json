@@ -1,0 +1,23 @@
+{
+  "Welcome to Bedahe": "به بداهه خوش آمدید",
+  "Installation": "راه‌اندازی بداهه",
+  "Language": "زبان",
+  "Persian": "فارسی",
+  "English": "English",
+  "Light mode": "حالت روشن",
+  "Dark mode": "حالت تاریک",
+  "Check requirements": "بررسی پیش‌نیازها",
+  "Database settings": "تنظیمات پایگاه داده",
+  "Administrator account": "حساب مدیر",
+  "Finish installation": "پایان نصب",
+  "Database host": "میزبان دیتابیس",
+  "Database port": "پورت دیتابیس",
+  "Database name": "نام دیتابیس",
+  "Database username": "نام کاربری دیتابیس",
+  "Database password": "رمز دیتابیس",
+  "Admin name": "نام مدیر",
+  "Admin email": "ایمیل مدیر",
+  "Admin password": "رمز عبور مدیر",
+  "Install": "نصب",
+  "The application is already installed.": "برنامه قبلاً نصب شده است."
+}
