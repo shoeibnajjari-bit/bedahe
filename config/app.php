@@ -10,7 +10,8 @@ return [
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
     'faker_locale' => env('APP_FAKER_LOCALE', 'fa_IR'),
     'cipher' => 'AES-256-CBC',
-    'key' => env('APP_KEY'),
+    // Temporary bootstrap-only key. The installer replaces it with a fresh random key.
+    'key' => env('APP_KEY') ?: 'base64:QmVkYWhlVGVtcG9yYXJ5SW5zdGFsbEtleTIwMjZBQkM=',
     'previous_keys' => array_filter(explode(',', env('APP_PREVIOUS_KEYS', ''))),
     'maintenance' => ['driver' => 'file'],
 ];
