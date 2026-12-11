@@ -5,19 +5,29 @@ A Persian RTL showcase website for a magician brand. This repository currently c
 ## Pages
 
 - `index.html` — brand homepage: hero, about/resume carousel, booking/contact form mockup, Instagram-style video cards, YouTube-style video cards, newsletter and footer.
-- `shop/index.html` — sample magic products catalog with category filters and text search. Each product points to a related course.
-- `courses/index.html` — sample course catalog with related product links and sample lesson/video links.
+- `shop/index.html` — sample magic products catalog with category filters, text search and links to product details.
+- `shop/product.html` — responsive product detail template; `?id=` selects one of the sample products.
+- `courses/index.html` — sample course catalog with related product links and lesson detail links.
+- `courses/lesson.html` — responsive lesson/video detail template; `?id=` selects a sample lesson.
 - `admin/index.html` — visual-only admin dashboard with sample metrics, reservations, products and courses. It is not authenticated and must not be used for real administration.
 
 ## Assets and code
 
 - `assets/css/style.css` — original homepage hero styles.
 - `assets/css/sections.css` — homepage sections and responsive layouts.
-- `assets/css/portal.css` — shared shop, academy and admin styles.
+- `assets/css/portal.css` — shared navigation, footer, responsive layouts, shop, academy, admin and detail-page styles.
 - `assets/js/main.js` — homepage mobile navigation.
 - `assets/js/sections.js` — autoplay portfolio slider and demo form feedback.
-- `assets/js/portal.js` — shop filters/search and demo admin interactions.
+- `assets/js/portal.js` — responsive shared navigation, shop filters/search, product/lesson detail rendering and demo admin interactions.
 - `assets/images/hero-background.webp` — theater background.
+
+## Navigation and responsive behavior
+
+- Public pages share the same brand navigation and footer; the admin preview retains its dashboard sidebar plus the shared site navigation.
+- The shared navigation collapses into an accessible mobile menu on narrow screens.
+- Product detail examples: `shop/product.html?id=bicycle`, `?id=coin`, `?id=rope`, `?id=case`, `?id=pad`, `?id=stand`.
+- Lesson detail examples: `courses/lesson.html?id=cardistry`, `?id=coin`, `?id=stage`.
+- These detail templates render demo content in the browser; they do not load products or lessons from a database.
 
 ## Run locally
 
