@@ -16,5 +16,5 @@ Route::middleware(SetLocale::class)->group(function(){
   Route::get('/admin',function(){abort_unless(Auth::user()->role==='admin',403);return view('dashboard',['users'=>User::count()]);});
   Route::get('/account',fn()=>view('dashboard',['users'=>null]));
  });
- Route::get('/',fn()=>redirect('/install'));
+ Route::get('/',function(){if(file_exists(storage_path('framework/bedahe-installed.lock'))&&file_exists(base_path('index.html')))return response()->file(base_path('index.html'));return redirect('/install');});
 });
