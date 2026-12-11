@@ -13,7 +13,7 @@ use Illuminate\Http\RedirectResponse;
 class InstallerController {
  private function installed(): bool { return file_exists(storage_path('framework/bedahe-installed.lock')) || (bool) env('BEDAHE_INSTALLED', false); }
  public function show(): View|RedirectResponse {
-  if ($this->installed()) return redirect('/login')->with('status', __('The application is already installed.'));
+  if ($this->installed()) return to_route('login')->with('status', __('The application is already installed.'));
   $checks=['PHP 8.2+'=>version_compare(PHP_VERSION,'8.2.0','>='),'PDO'=>extension_loaded('pdo'),'PDO MySQL'=>extension_loaded('pdo_mysql'),'OpenSSL'=>extension_loaded('openssl'),'Mbstring'=>extension_loaded('mbstring'),'Fileinfo'=>extension_loaded('fileinfo'),'Storage writable'=>is_writable(storage_path()),'Bootstrap cache writable'=>is_writable(base_path('bootstrap/cache'))];
   return view('installer',compact('checks'));
  }
@@ -26,7 +26,7 @@ class InstallerController {
   $env=file_get_contents($path);
   $baseUrl=rtrim($request->getSchemeAndHttpHost().$request->getBaseUrl(),'/');
   $values=['APP_NAME'=>'Bedahe','APP_ENV'=>'local','APP_DEBUG'=>'false','APP_URL'=>$baseUrl,'APP_KEY'=>'base64:'.base64_encode(random_bytes(32)),'APP_LOCALE'=>$d['locale'],'APP_FALLBACK_LOCALE'=>$d['locale']==='fa'?'en':'fa','BEDAHE_INSTALLED'=>'false','DB_CONNECTION'=>'mysql','DB_HOST'=>$d['db_host'],'DB_PORT'=>(string)$d['db_port'],'DB_DATABASE'=>$d['db_name'],'DB_USERNAME'=>$d['db_username'],'DB_PASSWORD'=>$d['db_password']??''];
-  foreach($values as $k=>$v){$line=$k.'="'.addcslashes($v,"\\\\\"").'"'; if(preg_match('/^'.preg_quote($k,'/').'=.*/m',$env)) $env=preg_replace('/^'.preg_quote($k,'/').'=.*/m',$line,$env); else $env.=PHP_EOL.$line;}
+  foreach($values as $k=>$v){$line=$k.'="'.addcslashes($v,"\\\\\\\"").'"'; if(preg_match('/^'.preg_quote($k,'/').'=.*/m',$env)) $env=preg_replace('/^'.preg_quote($k,'/').'=.*/m',$line,$env); else $env.=PHP_EOL.$line;}
   if(file_put_contents($path,$env,LOCK_EX)===false) return back()->withErrors(['install'=>__('Could not save environment configuration.')]);
   try {
    config(['app.key'=>$values['APP_KEY'],'app.locale'=>$d['locale'],'database.default'=>'mysql','database.connections.mysql.host'=>$d['db_host'],'database.connections.mysql.port'=>$d['db_port'],'database.connections.mysql.database'=>$d['db_name'],'database.connections.mysql.username'=>$d['db_username'],'database.connections.mysql.password'=>$d['db_password']??'']);
@@ -34,7 +34,7 @@ class InstallerController {
    User::create(['name'=>$d['admin_name'],'email'=>$d['admin_email'],'password'=>Hash::make($d['admin_password']),'role'=>'admin','locale'=>$d['locale']]);
    $env=preg_replace('/^BEDAHE_INSTALLED=.*/m','BEDAHE_INSTALLED="true"',file_get_contents($path)); file_put_contents($path,$env,LOCK_EX);
    file_put_contents(storage_path('framework/bedahe-installed.lock'),now()->toIso8601String(),LOCK_EX);
-   return redirect('/login')->with('status',__('Installation completed. Sign in with your administrator account.'));
+   return to_route('login')->with('status',__('Installation completed. Sign in with your administrator account.'));
   } catch(Throwable $e){Log::error('Bedahe installer failed',['exception'=>$e->getMessage()]); return back()->withInput()->withErrors(['install'=>__('Installation failed. Check database permissions and storage/logs/laravel.log.')]);}
  }
 }
