@@ -6,72 +6,149 @@
   <meta name="theme-color" content="#252628">
   <meta name="description" content="بداهه؛ صحنه‌ای برای جادو، خلاقیت و سرگرمی.">
   <title>بداهه | Bedahe</title>
-
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
 </head>
 <body>
   <main class="hero" id="home">
     <div class="hero__backdrop" aria-hidden="true"></div>
     <div class="hero__shade" aria-hidden="true"></div>
-
     <header class="site-header container-fluid">
       <a class="brand" href="#home" aria-label="بداهه، صفحه اصلی">
-        <span class="brand__mark"><i class="fa-solid fa-spade"></i></span>
-        <span class="brand__name">بداهه</span>
+        <span class="brand__mark"><i class="fa-solid fa-spade"></i></span><span class="brand__name">بداهه</span>
       </a>
-
       <nav class="main-nav" aria-label="ناوبری اصلی">
-        <a class="is-active" href="#home">خانه</a>
-        <a href="#about">درباره من</a>
-        <a href="#performances">اجراها</a>
-        <a href="#contact">تماس</a>
+        <a class="is-active" href="#home">خانه</a><a href="#about">درباره من</a><a href="#booking">رزرو اجرا</a><a href="#performances">اجراها</a>
+        <a href="shop/">فروشگاه</a><a href="courses/">آموزش</a>
       </nav>
-
-      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </header>
-
     <section class="hero-content container" aria-labelledby="hero-title">
       <p class="hero-eyebrow">جادو، فراتر از چیزی که می‌بینی</p>
       <h1 id="hero-title">بداهه</h1>
       <span class="ornament" aria-hidden="true"><span></span><i class="fa-solid fa-star"></i><span></span></span>
       <p class="hero-description">صحنه‌ای برای جادو، خلاقیت و سرگرمی</p>
       <p class="hero-subtitle">اینجا هر لحظه می‌تواند آغاز یک شگفتی باشد.</p>
-
-      <div class="social-links" id="contact" aria-label="شبکه‌های اجتماعی">
-        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام" title="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="تلگرام" title="تلگرام"><i class="fa-brands fa-telegram"></i></a>
-        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب" title="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="واتساپ" title="واتساپ"><i class="fa-brands fa-whatsapp"></i></a>
+      <div class="social-links" aria-label="شبکه‌های اجتماعی">
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="واتساپ"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
-
       <div class="hero-actions">
-        <a class="hero-button hero-button--primary" href="#booking">
-          <i class="fa-solid fa-ticket"></i><span>رزرو اجرا</span>
-        </a>
-        <a class="hero-button" href="#courses">
-          <i class="fa-solid fa-wand-magic-sparkles"></i><span>آموزش</span>
-        </a>
-        <a class="hero-button" href="#shop">
-          <i class="fa-solid fa-store"></i><span>فروشگاه</span>
-        </a>
+        <a class="hero-button hero-button--primary" href="#booking"><i class="fa-solid fa-ticket"></i><span>رزرو اجرا</span></a>
+        <a class="hero-button" href="courses/"><i class="fa-solid fa-wand-magic-sparkles"></i><span>آموزش</span></a>
+        <a class="hero-button" href="shop/"><i class="fa-solid fa-store"></i><span>فروشگاه</span></a>
       </div>
     </section>
-
-    <div class="stage-caption" aria-hidden="true">
-      <span></span>
-      <p>لحظه‌ای متفاوت را تجربه کن</p>
-      <span></span>
-    </div>
+    <div class="stage-caption" aria-hidden="true"><span></span><p>لحظه‌ای متفاوت را تجربه کن</p><span></span></div>
+    <a class="scroll-cue" href="#about" aria-label="رفتن به بخش بعدی"><i class="fa-solid fa-chevron-down"></i></a>
   </main>
 
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">پشت صحنه‌ی یک شگفتی</span>
+        <h2>داستان من</h2>
+        <p>هر اجرا یک روایت تازه است؛ اینجا کمی بیشتر با آدم پشت شعبده آشنا شو.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <span class="section-kicker">درباره‌ی من</span>
+          <h3>جادو از جایی شروع می‌شود که انتظارش را نداری.</h3>
+          <p>من یک شعبده‌باز و عاشق ساختن لحظه‌هایی هستم که برای چند ثانیه، منطق روزمره را کنار می‌زنند. از اجراهای صمیمی تا صحنه‌های بزرگ، هدفم ساختن تجربه‌ای به‌یادماندنی برای مخاطب است.</p>
+          <p>این متن نمونه است و بعداً با داستان، سبک اجرا و سوابق واقعی من جایگزین می‌شود.</p>
+          <a class="text-link" href="#booking">برای یک تجربه متفاوت برنامه‌ریزی کنیم <i class="fa-solid fa-arrow-left"></i></a>
+          <div class="resume-points">
+            <div><strong>۱۰+</strong><span>سال تجربه (نمونه)</span></div>
+            <div><strong>۲۵۰+</strong><span>اجرای زنده (نمونه)</span></div>
+            <div><strong>۱۲</strong><span>شهر و رویداد (نمونه)</span></div>
+          </div>
+        </div>
+        <div class="showcase-slider" aria-label="تصاویر نمونه اجراها">
+          <div class="slider-track">
+            <figure class="slide is-active"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1100&q=85" alt="نورپردازی صحنه اجرای زنده"><figcaption>لحظه‌ای روی صحنه</figcaption></figure>
+            <figure class="slide"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1100&q=85" alt="صحنه تئاتر با نورهای گرم"><figcaption>جادو در نور صحنه</figcaption></figure>
+            <figure class="slide"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1100&q=85" alt="جمعیت در یک اجرای زنده"><figcaption>خاطره‌ای برای تماشاگران</figcaption></figure>
+          </div>
+          <div class="slider-progress"><span></span></div>
+          <div class="slider-counter"><b>۰۱</b><span>/</span><span>۰۳</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking-section" id="booking">
+    <div class="container booking-wrap">
+      <div class="booking-copy">
+        <span class="eyebrow">یک اتفاق متفاوت در راه است</span>
+        <h2>برای اجرای بعدی آماده‌ای؟</h2>
+        <p>برای جشن‌ها، رویدادهای سازمانی، مراسم خصوصی و برنامه‌های صحنه‌ای می‌توانی درخواستت را ثبت کنی. درباره جزئیات اجرا با هم صحبت می‌کنیم.</p>
+        <div class="contact-methods">
+          <a href="tel:+989120000000"><i class="fa-solid fa-phone"></i><span><small>تماس مستقیم</small><b>۰۹۱۲ ۰۰۰ ۰۰۰۰</b></span></a>
+          <a href="mailto:hello@bedahe.example"><i class="fa-regular fa-envelope"></i><span><small>ایمیل</small><b>hello@bedahe.example</b></span></a>
+        </div>
+      </div>
+      <form class="booking-form demo-form">
+        <div class="form-title"><i class="fa-regular fa-calendar-check"></i><div><h3>درخواست رزرو اجرا</h3><p>فرم نمایشی؛ ارسال واقعی هنوز فعال نیست.</p></div></div>
+        <label>نام و نام خانوادگی<input name="name" type="text" placeholder="نام شما" required></label>
+        <div class="form-row"><label>شماره تماس<input name="phone" type="tel" placeholder="09xxxxxxxxx" required></label><label>نوع مراسم<select name="event"><option value="">انتخاب کنید</option><option>جشن و تولد</option><option>مراسم خصوصی</option><option>رویداد سازمانی</option><option>اجرای صحنه‌ای</option></select></label></div>
+        <label>توضیحات کوتاه<textarea name="message" rows="3" placeholder="تاریخ، شهر و توضیحات اجرا..."></textarea></label>
+        <button class="btn-gold" type="submit">ثبت درخواست نمایشی <i class="fa-solid fa-arrow-left"></i></button>
+        <p class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section performances-section" id="performances">
+    <div class="container">
+      <div class="section-heading section-heading--split">
+        <div><span class="eyebrow">از نزدیک تماشا کن</span><h2>اجراهای من</h2></div>
+        <p>بخشی از لحظه‌هایی که روی صحنه ساخته شده‌اند.</p>
+      </div>
+      <div class="content-block">
+        <div class="content-block-heading"><div><span class="section-kicker">Instagram</span><h3>لحظه‌هایی از اجرا</h3></div><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="text-link">مشاهده اینستاگرام <i class="fa-brands fa-instagram"></i></a></div>
+        <div class="instagram-grid">
+          <a class="instagram-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80" alt="اجرای زنده"><span><i class="fa-brands fa-instagram"></i> تماشای ویدیو</span></a>
+          <a class="instagram-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80" alt="نورهای صحنه"><span><i class="fa-brands fa-instagram"></i> تماشای ویدیو</span></a>
+          <a class="instagram-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80" alt="سالن نمایش"><span><i class="fa-brands fa-instagram"></i> تماشای ویدیو</span></a>
+        </div>
+        <p class="content-note">این کارت‌ها نمونه‌اند؛ لینک‌ها بعداً با آدرس ویدیوهای منتخب جایگزین می‌شوند. برای نمایش، از لینک خروجی یا ویدیوی میزبانی‌شده استفاده می‌کنیم، نه Embed مستقیم اینستاگرام.</p>
+      </div>
+      <div class="content-block youtube-block">
+        <div class="content-block-heading"><div><span class="section-kicker">YouTube</span><h3>آخرین ویدیوها</h3></div><a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="text-link">کانال یوتیوب <i class="fa-brands fa-youtube"></i></a></div>
+        <div class="youtube-grid">
+          <a class="youtube-card" href="https://youtube.com/" target="_blank" rel="noopener noreferrer"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="ویدیوی شعبده"><span class="play-button"><i class="fa-solid fa-play"></i></span><small>۰۸:۲۴</small></div><h4>رازهایی که روی صحنه اتفاق می‌افتند</h4><p>ویدیوی نمونه برای معرفی اجراها</p></a>
+          <a class="youtube-card" href="https://youtube.com/" target="_blank" rel="noopener noreferrer"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80" alt="اجرای نمایشی"><span class="play-button"><i class="fa-solid fa-play"></i></span><small>۱۲:۱۰</small></div><h4>یک اجرای متفاوت برای همه</h4><p>ویدیوی نمونه برای معرفی اجراها</p></a>
+          <a class="youtube-card" href="https://youtube.com/" target="_blank" rel="noopener noreferrer"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80" alt="نورپردازی اجرای زنده"><span class="play-button"><i class="fa-solid fa-play"></i></span><small>۰۵:۴۸</small></div><h4>پشت صحنه یک شب جادویی</h4><p>ویدیوی نمونه برای معرفی اجراها</p></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section">
+    <div class="container newsletter-wrap">
+      <div><span class="eyebrow">خبرهای خوب در راه‌اند</span><h2>عضو جمع بداهه شو</h2><p>برای اطلاع از اجراهای تازه، آموزش‌ها و اتفاق‌های ویژه ایمیلت را ثبت کن.</p></div>
+      <form class="newsletter-form demo-form"><label class="visually-hidden" for="newsletter-email">ایمیل شما</label><input id="newsletter-email" type="email" placeholder="ایمیل شما..." required><button type="submit" aria-label="عضویت در خبرنامه"><i class="fa-solid fa-arrow-left"></i></button><p class="form-feedback" aria-live="polite"></p></form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand__mark"><i class="fa-solid fa-spade"></i></span><span class="brand__name">بداهه</span></a><p>صحنه‌ای برای جادو، خلاقیت و سرگرمی.</p></div>
+      <div><h4>دسترسی سریع</h4><a href="#about">درباره من</a><a href="#booking">رزرو اجرا</a><a href="#performances">اجراها</a></div>
+      <div><h4>بخش‌های بداهه</h4><a href="shop/">فروشگاه</a><a href="courses/">آموزش</a><a href="admin/">پنل مدیریت</a></div>
+      <div><h4>همراه شو</h4><div class="footer-social"><a href="https://instagram.com/" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a><a href="https://t.me/" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a><a href="https://youtube.com/" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a></div></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">۲۰۲۶</span> بداهه. تمام حقوق محفوظ است.</span><span>ساخته‌شده برای لحظه‌های فراموش‌نشدنی</span></div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/sections.js"></script>
 </body>
 </html>
