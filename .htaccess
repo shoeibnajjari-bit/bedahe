@@ -1,5 +1,8 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Laravel-controlled paths must bypass the legacy static admin directory.
+RewriteRule ^(install|login|logout|admin|account|language)(/.*)?$ index.php [L,QSA]
+# Keep existing static assets and prototype pages available during migration.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [L]
