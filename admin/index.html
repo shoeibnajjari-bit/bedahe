@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#252628">
+<title>پنل مدیریت | بداهه</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+<link rel="stylesheet" href="../assets/css/portal.css">
+</head>
+<body class="admin-page">
+<aside class="admin-sidebar">
+<a class="portal-brand" href="../"><i class="fa-solid fa-spade"></i> بداهه</a>
+<div class="admin-label">مدیریت سایت</div>
+<a class="admin-nav active" href="#overview"><i class="fa-solid fa-chart-pie"></i> نمای کلی</a>
+<a class="admin-nav" href="#orders"><i class="fa-solid fa-ticket"></i> درخواست‌های رزرو</a>
+<a class="admin-nav" href="#products"><i class="fa-solid fa-box"></i> محصولات</a>
+<a class="admin-nav" href="#courses"><i class="fa-solid fa-graduation-cap"></i> دوره‌ها</a>
+<a class="admin-nav" href="#messages"><i class="fa-solid fa-envelope"></i> پیام‌ها</a>
+<a class="admin-nav" href="#newsletter"><i class="fa-solid fa-paper-plane"></i> خبرنامه</a>
+<div class="admin-sidebar-bottom"><a href="../"><i class="fa-solid fa-arrow-right-from-bracket"></i> بازگشت به سایت</a></div>
+</aside>
+<main class="admin-main" id="overview">
+<header class="admin-topbar"><button class="admin-menu-toggle" aria-label="نمایش منو"><i class="fa-solid fa-bars"></i></button><div><small>پنل مدیریت / نمای کلی</small><h1>سلام، خوش آمدی</h1></div><span class="admin-avatar">ب</span></header>
+<div class="demo-alert"><i class="fa-solid fa-circle-info"></i><span><b>نسخه نمایشی پنل</b> — اطلاعات این صفحه ساختگی است. ورود امن، ذخیره‌سازی و عملیات واقعی هنوز پیاده‌سازی نشده‌اند.</span></div>
+<section class="admin-stats">
+<article><span>درخواست‌های رزرو</span><strong>۱۸</strong><small class="positive"><i class="fa-solid fa-arrow-up"></i> ۱۲٪ نسبت به ماه قبل</small><i class="fa-solid fa-calendar-check stat-icon"></i></article>
+<article><span>فروش فرضی</span><strong>۲۴.۸ <small>میلیون</small></strong><small class="positive"><i class="fa-solid fa-arrow-up"></i> ۸٪ نسبت به ماه قبل</small><i class="fa-solid fa-wallet stat-icon"></i></article>
+<article><span>محصولات فعال</span><strong>۲۴</strong><small>در ۴ دسته‌بندی</small><i class="fa-solid fa-box-open stat-icon"></i></article>
+<article><span>اعضای خبرنامه</span><strong>۳۸۶</strong><small>آمار آزمایشی</small><i class="fa-solid fa-users stat-icon"></i></article>
+</section>
+<div class="admin-content-grid">
+<section class="admin-panel" id="orders"><div class="admin-panel-heading"><div><h2>درخواست‌های اخیر رزرو</h2><p>نمونه داده‌ها برای طراحی جدول مدیریت</p></div><button class="admin-outline" data-demo-action="مشاهده همه درخواست‌ها">مشاهده همه</button></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>نام</th><th>نوع اجرا</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td>آرمان رضایی</td><td>جشن خصوصی</td><td>۱۴۰۵/۰۹/۲۸</td><td><span class="status pending">در انتظار</span></td></tr>
+<tr><td>نگار محمدی</td><td>رویداد سازمانی</td><td>۱۴۰۵/۱۰/۰۲</td><td><span class="status approved">تأیید اولیه</span></td></tr>
+<tr><td>پارسا کریمی</td><td>اجرای صحنه‌ای</td><td>۱۴۰۵/۱۰/۰۵</td><td><span class="status pending">در انتظار</span></td></tr>
+<tr><td>مریم احمدی</td><td>تولد</td><td>۱۴۰۵/۱۰/۰۷</td><td><span class="status rejected">نیازمند پیگیری</span></td></tr>
+</tbody></table></div></section>
+<section class="admin-panel quick-panel"><div class="admin-panel-heading"><div><h2>دسترسی سریع</h2><p>میان‌برهای نمایشی</p></div></div><button data-demo-action="افزودن محصول"><i class="fa-solid fa-plus"></i><span>افزودن محصول</span><i class="fa-solid fa-chevron-left"></i></button><button data-demo-action="ساخت دوره جدید"><i class="fa-solid fa-graduation-cap"></i><span>ساخت دوره جدید</span><i class="fa-solid fa-chevron-left"></i></button><button data-demo-action="نوشتن خبرنامه"><i class="fa-solid fa-pen-to-square"></i><span>نوشتن خبرنامه</span><i class="fa-solid fa-chevron-left"></i></button><button data-demo-action="مشاهده پیام‌ها"><i class="fa-solid fa-inbox"></i><span>مشاهده پیام‌ها</span><i class="fa-solid fa-chevron-left"></i></button></section>
+</div>
+<div class="admin-content-grid admin-lower">
+<section class="admin-panel" id="products"><div class="admin-panel-heading"><div><h2>محصولات پربازدید</h2><p>نمونه فهرست کاتالوگ</p></div><a href="../shop/">رفتن به فروشگاه <i class="fa-solid fa-arrow-left"></i></a></div><div class="mini-product"><span class="mini-product-icon"><i class="fa-solid fa-clone"></i></span><div><b>دسته کارت حرفه‌ای Bicycle</b><small>ورق و کارت</small></div><strong>۴۸۰٬۰۰۰ تومان</strong></div><div class="mini-product"><span class="mini-product-icon"><i class="fa-solid fa-coins"></i></span><div><b>سکه شعبده ناپدیدشونده</b><small>شعبده نزدیک</small></div><strong>۳۲۰٬۰۰۰ تومان</strong></div><div class="mini-product"><span class="mini-product-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div><b>طناب شعبده‌بازی</b><small>ابزار صحنه</small></div><strong>۲۶۰٬۰۰۰ تومان</strong></div></section>
+<section class="admin-panel" id="courses"><div class="admin-panel-heading"><div><h2>دوره‌های آموزشی</h2><p>نمای کلی دوره‌های نمونه</p></div><a href="../courses/">مشاهده دوره‌ها <i class="fa-solid fa-arrow-left"></i></a></div><div class="course-admin-row"><div><b>جادوی کارت و کارت‌تری</b><small>۴ ساعت · مقدماتی تا متوسط</small></div><span class="status approved">منتشرشده</span></div><div class="course-admin-row"><div><b>شعبده با سکه</b><small>۲.۵ ساعت · مقدماتی</small></div><span class="status approved">منتشرشده</span></div><div class="course-admin-row"><div><b>روتین‌های شعبده صحنه</b><small>۳ ساعت · همه سطوح</small></div><span class="status pending">پیش‌نویس</span></div></section>
+</div>
+<div class="admin-bottom-grid">
+<section class="admin-panel" id="messages"><h2>پیام‌های اخیر</h2><p class="empty-state">در نسخه واقعی، پیام‌های فرم تماس در این قسمت نمایش داده می‌شوند.</p></section>
+<section class="admin-panel" id="newsletter"><h2>خبرنامه</h2><p class="empty-state">مدیریت اعضا، دسته‌بندی مخاطبان و ارسال کمپین در مرحله توسعه داینامیک اضافه خواهد شد.</p></section>
+</div>
+<div class="admin-toast" role="status" aria-live="polite"></div>
+<footer class="admin-footer">Bedahe Admin UI · Demo build 0.1</footer>
+</main>
+<script src="../assets/js/portal.js"></script>
+</body></html>
