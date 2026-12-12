@@ -1,0 +1,64 @@
+name: Deploy Bedahe to local XAMPP
+
+on:
+  push:
+    branches:
+      - feature/laravel-foundation-installer-i18n-theme
+  workflow_dispatch:
+
+concurrency:
+  group: bedahe-local-xampp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # This job runs only on the Windows machine where the self-hosted runner is installed.
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+    env:
+      BEDAHE_PATH: 'C:\\xampp\\htdocs\\bedahe'
+      DEPLOY_BRANCH: 'feature/laravel-foundation-installer-i18n-theme'
+    steps:
+      - name: Validate local Git checkout
+        shell: powershell
+        run: |
+          if (-not (Test-Path (Join-Path $env:BEDAHE_PATH '.git'))) {
+            throw "Bedahe folder is not a Git clone yet. Convert the ZIP installation to a Git clone before enabling the runner."
+          }
+          $branch = git -C $env:BEDAHE_PATH branch --show-current
+          if ($LASTEXITCODE -ne 0) { throw "Could not read the local Git branch." }
+          if ($branch -ne $env:DEPLOY_BRANCH) {
+            throw "Expected branch $env:DEPLOY_BRANCH but found $branch. Refusing to deploy."
+          }
+          $changes = git -C $env:BEDAHE_PATH status --porcelain
+          if ($LASTEXITCODE -ne 0) { throw "Could not inspect local Git status." }
+          if ($changes) {
+            throw "Local working tree has changes. Commit or back them up before deployment; refusing to overwrite."
+          }
+
+      - name: Fetch and fast-forward to the pushed commit
+        shell: powershell
+        run: |
+          git -C $env:BEDAHE_PATH fetch --prune origin $env:DEPLOY_BRANCH
+          if ($LASTEXITCODE -ne 0) { throw "Git fetch failed." }
+          git -C $env:BEDAHE_PATH pull --ff-only origin $env:DEPLOY_BRANCH
+          if ($LASTEXITCODE -ne 0) { throw "Fast-forward deployment failed." }
+
+      - name: Install PHP dependencies
+        shell: powershell
+        run: |
+          Set-Location $env:BEDAHE_PATH
+          composer install --no-interaction --prefer-dist --optimize-autoloader
+          if ($LASTEXITCODE -ne 0) { throw "Composer install failed." }
+
+      - name: Clear Laravel caches
+        shell: powershell
+        run: |
+          Set-Location $env:BEDAHE_PATH
+          & 'C:\\xampp\\php\\php.exe' artisan optimize:clear
+          if ($LASTEXITCODE -ne 0) { throw "Laravel cache clearing failed." }
+
+      - name: Report deployed commit
+        shell: powershell
+        run: |
+          git -C $env:BEDAHE_PATH log -1 --oneline
