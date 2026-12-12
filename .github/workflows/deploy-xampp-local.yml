@@ -12,11 +12,11 @@ concurrency:
 
 jobs:
   deploy:
-    # This job runs only on the Windows machine where the self-hosted runner is installed.
+    # Runs only on the Windows machine where the self-hosted runner is installed.
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 15
     env:
-      BEDAHE_PATH: 'C:\\xampp\\htdocs\\bedahe'
+      BEDAHE_PATH: 'C:\xampp\htdocs\bedahe'
       DEPLOY_BRANCH: 'feature/laravel-foundation-installer-i18n-theme'
     steps:
       - name: Validate local Git checkout
@@ -55,7 +55,7 @@ jobs:
         shell: powershell
         run: |
           Set-Location $env:BEDAHE_PATH
-          & 'C:\\xampp\\php\\php.exe' artisan optimize:clear
+          & 'C:\xampp\php\php.exe' artisan optimize:clear
           if ($LASTEXITCODE -ne 0) { throw "Laravel cache clearing failed." }
 
       - name: Report deployed commit
